@@ -1,0 +1,163 @@
+<style>
+
+body {
+  background-color: purple;
+}
+
+h1 {
+  font-family: verdana;
+  font-size: 70px;
+  color: blue;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+  color: lightblue;
+  text-align: center;
+}
+
+.flex-container {
+  display: flex;
+  justify-content: center; /* Options: flex-start, center, flex-end */
+}
+
+br{
+  font-size: 50px;
+}
+
+</style>
+
+<html>
+
+<head>
+
+<h1>hi it is zach</h1>
+
+</head>
+
+<body>
+
+<p>web page about me and possibly dancing babies</p>
+
+<br>
+
+<div class="flex-container">
+
+<img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExd3huM3oyZDRqcDMxOWQ2dm4xaXhpbmJvaDFldDJ1dWZtdDdtYTh5YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/14kqI3Y4urS3rG/giphy.gif" alt="dancing baby">
+
+</div>
+
+<canvas id="myCanvas" width="200" height="200"></canvas>
+
+<script>
+  const canvas = document.getElementById('myCanvas');
+  const ctx = canvas.getContext('2d');
+  const mod = (n, d) => ((n % d) + d) % d;
+
+  let rotationAngle = 0;
+  let pos = 0;
+  
+  function drawSpinner() {
+  
+  // 1. Clear the canvas for the next frame
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#3498db';
+  ctx.lineCap = 'round';
+  
+  // 3. Draw a partial arc (e.g., 75% of a circle)
+  ctx.beginPath();
+  // Start angle and end angle both shift by the rotation offset
+  const startAngle = rotationAngle;
+  const endAngle = rotationAngle + (1 * Math.PI); 
+  
+  //ctx.arc(100, 100, 50, startAngle, endAngle);
+  //ctx.strokeRect(x, y, width, height)
+  ctx.strokeRect(mod(pos, 100), 50, 100, 100);
+  ctx.beginPath();
+  ctx.moveTo(0, 50);   // Top point
+  ctx.lineTo(200, 50);  // Bottom right
+  ctx.lineTo(200, 150);   // Bottom left
+  ctx.lineTo(0, 150);
+  ctx.closePath(); 
+  ctx.stroke();
+  
+  // 4. Update the rotation speed (higher numbers = faster spin)
+  rotationAngle += 0.05;
+  
+  pos += 1;
+  
+  // 5. Loop the animation infinitely
+  requestAnimationFrame(drawSpinner); 
+  
+  }
+  
+  drawSpinner();
+  
+  //ctx.beginPath();
+  // arc(x, y, radius, startAngle, endAngle)
+  //ctx.arc(50, 50, 40, 0.25 * Math.PI, 1.75 * Math.PI);
+  //ctx.lineWidth = 5; 
+  //ctx.strokeStyle = '#3498db';
+  //ctx.stroke();
+</script>
+
+<canvas id="myCanvas2" width="200" height="200"></canvas>
+
+<script>
+  const canvas = document.getElementById('myCanvas2');
+  const ctx = canvas.getContext('2d');
+  
+  const keys = {
+    ArrowLeft: false,
+    ArrowRight: false,
+    ArrowUp: false,
+    ArrowDown: false
+  };
+  
+  let pos = [100, 100]
+  
+  // Listen for presses
+  window.addEventListener('keydown', (e) => {
+    if (e.key in keys) {
+      keys[e.key] = true;
+    }
+  });
+  
+  // Listen for releases
+  window.addEventListener('keyup', (e) => {
+    if (e.key in keys) {
+      keys[e.key] = false;
+    }
+  });
+  
+  function moveSquare() {
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#3498db';
+    
+    if (keys.ArrowLeft) {
+    pos[0] -= 1;
+    }
+    if (keys.ArrowRight) {
+    pos[0] += 1;
+    }
+    
+    ctx.strokeRect(pos[0], pos[1], 100, 100);
+    ctx.stroke();
+    
+    requestAnimationFrame(moveSquare);
+  }
+  
+  moveSquare();
+  
+</script>
+
+</body>
+
+</html>
